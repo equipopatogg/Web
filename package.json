@@ -12,7 +12,7 @@
     "test:e2e:install": "playwright install chromium"
   },
   "dependencies": {
-    "@microsoft/applicationinsights-web": "3.3.10",
+    "@microsoft/applicationinsights-web": "3.4.6",
     "@vitejs/plugin-react": "6.2.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
