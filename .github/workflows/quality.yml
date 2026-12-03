@@ -23,7 +23,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run test:e2e:install
+      - name: Verificar Chrome preinstalado
+        run: google-chrome --version
       - run: npm run test:e2e
       - name: Conservar evidencia si falla
         if: failure()

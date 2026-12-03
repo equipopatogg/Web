@@ -41,6 +41,7 @@ test('CI cubre E2E, accesibilidad, Lighthouse, DAST y secretos', () => {
   const dast = read('.github/workflows/dast.yml');
   const security = read('.github/workflows/security.yml');
   assert.match(quality, /test:e2e/);
+  assert.match(quality, /google-chrome --version/);
   assert.match(quality, /lighthouse-ci-action/);
   assert.match(dast, /zaproxy\/action-baseline/);
   assert.match(dast, /fail_action: true/);

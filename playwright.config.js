@@ -13,8 +13,8 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'chromium-escritorio', use: { ...devices['Desktop Chrome'] } },
-    { name: 'chromium-movil', use: { ...devices['Pixel 5'] } },
+    { name: 'chromium-escritorio', use: { ...devices['Desktop Chrome'], channel: process.env.CI ? 'chrome' : undefined } },
+    { name: 'chromium-movil', use: { ...devices['Pixel 5'], channel: process.env.CI ? 'chrome' : undefined } },
   ],
   webServer: {
     command: 'cross-env VITE_GA_MEASUREMENT_ID=G-TEST123456 npm run build && npm run preview -- --host 127.0.0.1 --port 4173',
