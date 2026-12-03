@@ -2,8 +2,8 @@
 // - Archivos con huella de Vite (/assets/*-[hash].*) e imágenes: primero caché (no cambian).
 // - Páginas HTML: primero red y, sin conexión, la última copia guardada.
 // - Nunca guarda la verificación de correo, la API ni Google Analytics.
-const VERSION = 'pactogg-landing-v1';
-const SHELL = ['/', '/privacidad', '/favicon.svg', '/manifest.webmanifest', '/assets/tournament-hero.png'];
+const VERSION = 'pactogg-landing-v2';
+const SHELL = ['/', '/privacidad', '/favicon.svg', '/manifest.webmanifest', '/assets/tournament-hero.jpg'];
 const NEVER_CACHE = [/^\/verificar-correo/, /^\/api\//];
 
 // Los JS/CSS de Vite llevan huella en el nombre: se leen del index.html publicado.

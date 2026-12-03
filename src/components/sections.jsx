@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { Button, Icon, Logo, reduced } from './ui.jsx';
+import { useState } from 'react';
+import { Button, Icon, Logo } from './ui.jsx';
 import { CONTACT_EMAIL, HERO_ALT, HERO_SRC, PLAY_STORE_URL, PLAY_TESTING_URL, PRIVACY_PATH } from '../content.js';
 
 export function Header() {
@@ -8,19 +8,8 @@ export function Header() {
 
 function TournamentVisual() {
   const [failed, setFailed] = useState(false);
-  const visual = useRef(null);
-  const move = (event) => {
-    if (event.pointerType !== 'mouse' || reduced()) return;
-    const bounds = visual.current.getBoundingClientRect();
-    visual.current.style.setProperty('--move-x', `${((event.clientX - bounds.left) / bounds.width - .5) * -10}px`);
-    visual.current.style.setProperty('--move-y', `${((event.clientY - bounds.top) / bounds.height - .5) * -8}px`);
-  };
-  const reset = () => {
-    visual.current?.style.setProperty('--move-x', '0px');
-    visual.current?.style.setProperty('--move-y', '0px');
-  };
   return (
-    <figure className="visual" ref={visual} onPointerMove={move} onPointerLeave={reset}>
+    <figure className="visual">
       {failed ? <div className="fallback">Una partida entre amigos, un pacto por cumplir.</div> :
         <div className="photo-stage"><img className="hero-photo" src={HERO_SRC} alt={HERO_ALT} fetchPriority="high" onError={() => setFailed(true)} /></div>}
       <span className="visual-grid" aria-hidden="true" />
@@ -65,9 +54,9 @@ export function Footer() {
     <footer className="ftr">
       <span className="footer-status">Comunidad PactoGG · Sin dinero real · <a href={PRIVACY_PATH}>Aviso de privacidad</a> · <a href={`${PRIVACY_PATH}#eliminar-cuenta`}>Eliminar cuenta</a></span>
       <nav className="socials" aria-label="Redes y contacto">
-        <span className="social-placeholder" aria-label="Instagram de PactoGG"><img src={`${import.meta.env.BASE_URL}assets/instagram.svg`} alt="" /></span>
-        <span className="social-placeholder" aria-label="TikTok de PactoGG"><img src={`${import.meta.env.BASE_URL}assets/tiktok.svg`} alt="" /></span>
-        <span className="social-placeholder" aria-label="Discord de PactoGG"><img src={`${import.meta.env.BASE_URL}assets/discord.svg`} alt="" /></span>
+        <span className="social-placeholder" role="img" aria-label="Instagram de PactoGG"><img src={`${import.meta.env.BASE_URL}assets/instagram.svg`} alt="" /></span>
+        <span className="social-placeholder" role="img" aria-label="TikTok de PactoGG"><img src={`${import.meta.env.BASE_URL}assets/tiktok.svg`} alt="" /></span>
+        <span className="social-placeholder" role="img" aria-label="Discord de PactoGG"><img src={`${import.meta.env.BASE_URL}assets/discord.svg`} alt="" /></span>
         <a href="https://github.com/equipopatogg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href={`mailto:${CONTACT_EMAIL}`}>Contacto ↗</a>
       </nav>

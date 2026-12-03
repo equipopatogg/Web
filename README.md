@@ -21,7 +21,8 @@ src/
 ├── privacy/               # Aviso de privacidad (content.js) y su página (Privacy.jsx)
 └── verification/          # Página de verificación de correo
 public/                    # Imágenes, favicon, sw.js, manifest, robots.txt, sitemap.xml y staticwebapp.config.json
-tests/                     # Pruebas con node:test (npm test)
+tests/                     # Contratos y controles estáticos con node:test
+e2e/                       # Flujos de navegador, responsive y accesibilidad
 specs/001-landing/         # Spec, plan y tareas (SDD)
 ```
 
@@ -30,22 +31,29 @@ specs/001-landing/         # Spec, plan y tareas (SDD)
 Variables de GitHub Actions (`Settings → Secrets and variables → Actions → Variables`), se inyectan solo al compilar:
 
 - `VITE_GA_MEASUREMENT_ID`: Measurement ID de GA4 de la propiedad creada con `equipopatogg@gmail.com`. Configurado como variable del repositorio: `G-JZR6RB7KX8` (el ID es público; viaja en el JavaScript publicado).
+- `VITE_APPINSIGHTS_CONNECTION_STRING` (opcional): conexión pública de Application Insights para errores y rendimiento técnico.
 - `VITE_PLAY_STORE_URL` (opcional): por defecto `https://play.google.com/store/apps/details?id=com.pactogg.app`.
 - `VITE_API_BASE_URL`: URL HTTPS del backend para la verificación de correo.
 
-Analytics se carga **solo** después de que el visitante acepta; no se envían nombres, correos ni identificadores de cuenta.
+GA4 y Application Insights se cargan **solo** después de que el visitante acepta; no se envían nombres, correos ni identificadores de cuenta. Application Insights tiene cookies deshabilitadas.
 
 ## Comandos
 
 ```bash
 npm ci
-npm test        # pruebas (node:test)
-npm run build   # genera dist/
+npm test                 # contratos, configuración y controles estáticos
+npm run build            # genera dist/
+npx playwright install chromium
+npm run test:e2e         # flujos en escritorio y móvil + axe-core
 ```
 
 ## CI/CD
 
-`.github/workflows/azure-static-web-apps-*.yml`: en cada push a `main` corre `npm ci && npm test` y despliega `dist/` a Azure Static Web Apps; en los PR crea un entorno de vista previa.
+- `azure-static-web-apps-*.yml`: prueba, compila y despliega en Azure Static Web Apps.
+- `security.yml`: npm audit, CodeQL y Gitleaks.
+- `quality.yml`: Playwright/axe-core y Lighthouse CI.
+- `dast.yml`: OWASP ZAP Baseline contra el sitio publicado.
+- Dependabot revisa npm y GitHub Actions. Todas las acciones externas están fijadas por SHA.
 
 ## Seguridad
 
@@ -62,4 +70,4 @@ Versión semántica en `package.json` (ver `CHANGELOG.md`) y dependencias fijada
 
 ## Seguridad en CI
 
-`.github/workflows/security.yml`: `npm audit --audit-level=high` (rompe con vulnerabilidades altas o críticas), pruebas, compilación y CodeQL (SAST de JavaScript) en cada PR, en `main` y cada lunes.
+La política de reporte está en `SECURITY.md`; el modelo de amenazas, la observabilidad y la auditoría trazable están en `docs/`.

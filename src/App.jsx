@@ -3,7 +3,8 @@ import './styles.css';
 import { Modal } from './components/ui.jsx';
 import { Footer, Header, Hero } from './components/sections.jsx';
 import { ExplorePanel } from './components/explore.jsx';
-import { GA_MEASUREMENT_ID } from './content.js';
+import { APPINSIGHTS_CONNECTION_STRING, GA_MEASUREMENT_ID } from './content.js';
+import { startOperationalTelemetry } from './telemetry.js';
 
 function AnalyticsConsent() {
   const [visible, setVisible] = useState(false);
@@ -19,9 +20,11 @@ function AnalyticsConsent() {
       window.gtag = (...args) => window.dataLayer.push(args);
       window.gtag('js', new Date());
       window.gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
-      return;
     }
-    if (!consent && GA_MEASUREMENT_ID) setVisible(true);
+    if (consent === 'accepted' && APPINSIGHTS_CONNECTION_STRING) {
+      startOperationalTelemetry(APPINSIGHTS_CONNECTION_STRING).catch(() => {});
+    }
+    if (!consent && (GA_MEASUREMENT_ID || APPINSIGHTS_CONNECTION_STRING)) setVisible(true);
   }, []);
 
   if (!visible) return null;

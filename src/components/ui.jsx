@@ -27,9 +27,9 @@ export function Icon({ name, label }) {
   );
 }
 
-export function Logo() {
+export function Logo({ href = '#main', label = 'PactoGG, ir al inicio' }) {
   return (
-    <a className="logo" href="#main" aria-label="PactoGG, ir al inicio">
+    <a className="logo" href={href} aria-label={label}>
       <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" fill="none">
         <path d="M4 4h28v28H4z" fill="#121A2D" stroke="#FF7A1A" strokeWidth="2" />
         <path d="M10 25V11h8a5 5 0 0 1 0 10h-8m5-5h5" stroke="#F8FAFC" strokeWidth="2.5" strokeLinecap="square" strokeLinejoin="round" />
@@ -61,7 +61,7 @@ export function Badge({ tone = 'soft', icon, dot, children }) {
 
 export function FeatureCard({ icon, title, text, step }) {
   return (
-    <li className="fcard" style={{ '--i': step }}>
+    <li className={`fcard fcard-step-${step}`}>
       <span className="fnum">Paso {step}</span>
       <Icon name={icon} />
       <h3>{title}</h3>

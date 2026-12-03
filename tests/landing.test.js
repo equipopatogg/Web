@@ -49,8 +49,10 @@ test('cabeceras de seguridad globales en Azure Static Web Apps', () => {
 test('Analytics solo se carga con consentimiento y sin datos personales', () => {
   const app = read('src/App.jsx');
   assert.match(app, /consent === 'accepted' && GA_MEASUREMENT_ID/);
+  assert.match(app, /consent === 'accepted' && APPINSIGHTS_CONNECTION_STRING/);
   assert.match(app, /anonymize_ip: true/);
   assert.match(read('src/content.js'), /VITE_GA_MEASUREMENT_ID/);
+  assert.match(read('src/content.js'), /VITE_APPINSIGHTS_CONNECTION_STRING/);
 });
 
 test('SEO básico: idioma, descripción, favicon, robots y sitemap con el aviso', () => {

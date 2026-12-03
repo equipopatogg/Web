@@ -3,9 +3,9 @@
 Bitácora de decisiones de la landing (SDD). Se actualiza en cada cambio.
 
 ## Estado
-- Versión 1.1.1 (2026-11-27), desplegada en Azure Static Web Apps (`black-river-065cb1710`). GA4 `G-JZR6RB7KX8` activo tras consentimiento.
+- Versión 1.2.0 preparada para despliegue en Azure Static Web Apps (`black-river-065cb1710`). GA4 `G-JZR6RB7KX8` activo tras consentimiento.
 - Specs: `specs/001-landing` (spec, plan y tareas).
-- Pruebas: `npm test` (verificación de correo, landing y caché: 21 pruebas).
+- Pruebas: 28 pruebas de contrato/configuración y 10 E2E con Playwright/axe-core; Lighthouse CI y OWASP ZAP automatizados.
 - Pendiente externo: la ficha `com.pactogg.app` en Google Play responde 404 hasta que la app salga de prueba cerrada; el botón ya apunta a esa URL.
 
 ## Decisiones
@@ -19,6 +19,11 @@ Bitácora de decisiones de la landing (SDD). Se actualiza en cada cambio.
 | W-D6 | Cabeceras de seguridad globales y dependencias con versión exacta | 2026-11-19 |
 | W-D7 | Service worker propio (sin Workbox, sin dependencias nuevas): caché primero para recursos con huella y red primero para páginas; versión en `VERSION` para invalidar | 2026-11-26 |
 | W-D8 | `npm audit` (alto/crítico rompe) y CodeQL como SAST de la landing | 2026-11-26 |
+| W-D9 | Playwright prueba los recorridos públicos en escritorio y móvil; axe-core bloquea impactos serios o críticos | 2026-12-03 |
+| W-D10 | OWASP ZAP valida dinámicamente el sitio publicado y Gitleaks evita secretos en el historial | 2026-12-03 |
+| W-D11 | Las acciones de terceros quedan fijadas por SHA y Dependabot propone actualizaciones controladas | 2026-12-03 |
+| W-D12 | Application Insights es observabilidad opcional, sin cookies y condicionada al mismo consentimiento que GA4 | 2026-12-03 |
 
-## Pendiente
-- Measurement ID real de GA4 en las variables del repositorio (T8).
+## Pendiente operativo
+- Configurar `VITE_APPINSIGHTS_CONNECTION_STRING` y comprobar la llegada de telemetría en Azure. La ausencia de esta variable deja la integración desactivada y no afecta GA4 ni el sitio.
+- Confirmar en GitHub que seguridad, calidad, despliegue y DAST concluyen correctamente antes de declarar la entrega aceptada.

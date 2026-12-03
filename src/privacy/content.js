@@ -45,7 +45,7 @@ export const PRIVACY = {
         "**Groq:** convierte el texto de la frase dictada en un borrador de reto. Solo recibe ese texto y los apodos del grupo.",
         "**Google Gemini (Firebase AI Logic):** en Explorar, \"Ideas con IA\" propone retos. Solo recibe el nombre del juego que escribes.",
         "**ML Kit (en tu teléfono):** al reportar un resultado de torneo, lee el marcador de la foto dentro del teléfono; esa lectura no envía la foto a ningún servicio.",
-        "**Microsoft Azure Static Web Apps:** aloja las páginas web de PactoGG (verificación de correo y este aviso).",
+        "**Microsoft Azure Static Web Apps:** aloja las páginas web de PactoGG (verificación de correo y este aviso). Si aceptas la analítica web, Application Insights recibe errores técnicos y métricas de rendimiento sin nombres, correos ni contenido de tus grupos.",
         "Algunos de estos proveedores están fuera de México; al usar la app aceptas esa transferencia para las finalidades descritas. No compartimos tus datos con nadie más, salvo que una autoridad lo requiera conforme a la ley."
       ]
     ],
@@ -90,7 +90,7 @@ export const PRIVACY = {
     [
       "10. Cookies y analítica",
       [
-        "La app no usa cookies ni analítica de terceros. La página web de PactoGG usa Google Analytics 4 solo si aceptas el aviso de analítica de la página: cuenta visitas de forma agregada, con la IP anonimizada y sin nombres, correos ni identificadores de cuenta. Si lo rechazas, no se carga."
+        "La app no usa cookies ni analítica de terceros. La página web de PactoGG usa Google Analytics 4 y Application Insights solo si aceptas el aviso de analítica de la página: cuentan visitas, rendimiento y errores técnicos de forma agregada, sin nombres, correos, identificadores de cuenta ni contenido de tus grupos. Si lo rechazas, no se cargan."
       ]
     ],
     [

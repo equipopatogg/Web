@@ -39,7 +39,7 @@ export default function VerifyEmail({ initial }) {
   };
 
   return <div className="verify-shell">
-    <header className="verify-header"><Logo /><a href="/">Ir al inicio</a></header>
+    <header className="verify-header"><Logo href="/" label="PactoGG, volver al inicio" /><a href="/">Ir al inicio</a></header>
     <main id="main" className="verify-main">
       <section className="verify-card" aria-labelledby="verify-title">
         <span className="eyebrow">TU CUENTA PACTOGG</span>

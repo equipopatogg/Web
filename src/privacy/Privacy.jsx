@@ -13,7 +13,7 @@ export default function Privacy() {
   return (
     <div className="app privacy-page">
       <a className="skip" href="#main">Saltar al contenido</a>
-      <header className="hdr"><a href="/" aria-label="Volver al inicio"><Logo /></a></header>
+      <header className="hdr"><Logo href="/" label="PactoGG, volver al inicio" /></header>
       <main id="main" className="privacy">
         <h1>Aviso de privacidad de PactoGG</h1>
         <p className="privacy-meta">Versión {PRIVACY.version} · Última actualización: {PRIVACY.updated}</p>

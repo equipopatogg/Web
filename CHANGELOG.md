@@ -2,6 +2,15 @@
 
 Formato: versión semántica (mayor.menor.parche). Cada despliegue a `main` publica la versión de `package.json`.
 
+## 1.2.0 — 2026-12-03
+- Pruebas E2E responsive con Playwright y accesibilidad automatizada con axe-core.
+- Lighthouse CI con umbrales de rendimiento, accesibilidad, buenas prácticas y SEO.
+- DAST con OWASP ZAP, detección de secretos con Gitleaks y actualizaciones con Dependabot.
+- Acciones externas de GitHub Actions fijadas a commits SHA inmutables.
+- Application Insights opcional, sin cookies y activado solo tras consentimiento.
+- CSP sin `unsafe-inline`, tipografías locales y eliminación de estilos dinámicos inline.
+- Modelo de amenazas, política de seguridad, guía de observabilidad y auditoría QA v2.
+
 ## 1.1.1 — 2026-11-27
 - Liga para testers de la prueba cerrada de Google Play (`/apps/testing/com.pactogg.app`) mientras la ficha pública da 404.
 - Documentación sincronizada: GA4 `G-JZR6RB7KX8` en `.env.example`, README, T8 cerrada, Memoria en 1.1.x y criterios LP-AC8/LP-AC9 (caché y seguridad en CI).

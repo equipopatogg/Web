@@ -14,6 +14,12 @@
 | LP-AC7 | Dependencias con versión exacta y versión semántica en `package.json` | `landing.test.js` — versiones |
 | LP-AC8 | Caché frontend: service worker (recursos primero de caché, páginas primero de red, sin conexión muestra inicio y `/privacidad`), cabeceras de caché y manifiesto | `cache.test.js` |
 | LP-AC9 | Seguridad en CI: `npm audit --audit-level=high` y CodeQL en cada PR y en `main` | `.github/workflows/security.yml` |
+| LP-AC10 | Los flujos públicos funcionan en escritorio y móvil sin desbordamiento horizontal | `e2e/web.spec.js` — Playwright |
+| LP-AC11 | Las vistas principales no presentan violaciones críticas o serias de accesibilidad automatizable | `e2e/web.spec.js` — axe-core |
+| LP-AC12 | El despliegue se somete a SAST, SCA, detección de secretos y DAST | `security.yml`, `dast.yml` y `quality.test.js` |
+| LP-AC13 | El rendimiento, accesibilidad, buenas prácticas y SEO tienen umbrales automatizados | `.lighthouserc.json` y `quality.yml` |
+| LP-AC14 | La telemetría operativa es opcional, no usa cookies y solo inicia con consentimiento | `telemetry.js`, `landing.test.js` y `quality.test.js` |
+| LP-AC15 | Las acciones de CI de terceros están fijadas a commits inmutables | `quality.test.js` — referencias SHA |
 
 ## Fuera de alcance
-Cuentas de usuario en la web, formularios y cualquier dato personal.
+Cuentas de usuario en la web, formularios, sesiones, base de datos, Redis, JWT, logout y almacenamiento de datos personales. La verificación de correo solo transmite al backend el token recibido y no lo persiste.

@@ -11,3 +11,9 @@
 - [x] T9 Service worker, cabeceras de caché y manifiesto (`tests/cache.test.js`)
 - [x] T10 Favicon igual al escudo del encabezado
 - [x] T11 `npm audit` y CodeQL en `.github/workflows/security.yml`
+- [x] T12 Pruebas E2E responsive y accesibilidad automatizada con Playwright y axe-core (LP-AC10, LP-AC11)
+- [x] T13 DAST con OWASP ZAP y detección de secretos con Gitleaks (LP-AC12)
+- [x] T14 Lighthouse CI con umbrales explícitos (LP-AC13)
+- [x] T15 Dependabot y acciones de CI fijadas por SHA (LP-AC12, LP-AC15)
+- [x] T16 Integración opcional de Application Insights, condicionada al consentimiento (LP-AC14)
+- [ ] T17 Configurar `VITE_APPINSIGHTS_CONNECTION_STRING` en GitHub y validar telemetría en Azure; no bloquea la landing ni GA4
