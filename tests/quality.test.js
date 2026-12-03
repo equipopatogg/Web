@@ -59,4 +59,14 @@ test('todos los recursos declarados por la aplicación existen', () => {
   assert.match(content, /assets\/tournament-hero\.jpg/);
   assert.match(worker, /assets\/tournament-hero\.jpg/);
   assert.ok(existsSync(new URL('../public/assets/tournament-hero.jpg', import.meta.url)));
+  assert.match(read('index.html'), /rel="preload" as="image" href="\/assets\/tournament-hero\.jpg"/);
+});
+
+test('Azure publica el build ya validado y Lighthouse aplica solo los umbrales acordados', () => {
+  const deploy = read('.github/workflows/azure-static-web-apps-black-river-065cb1710.yml');
+  const lighthouse = JSON.parse(read('.lighthouserc.json'));
+  assert.match(deploy, /app_location: "dist"/);
+  assert.match(deploy, /skip_app_build: true/);
+  assert.equal(lighthouse.ci.assert.preset, undefined);
+  assert.equal(lighthouse.ci.assert.assertions['categories:performance'][1].minScore, 0.75);
 });
